@@ -10,6 +10,8 @@
 <p>
 If you dont like anything, or want new stuff, or anything to be changed in the app,
 try DMing me on Instagram: <b>@registry.editor</b>
+
+*(vibecoded by claude and gemini 4 hydrogen)*
 </p>
 
 </div>
