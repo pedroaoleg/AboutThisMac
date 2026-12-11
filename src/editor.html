@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>About This Mac – Editor</title>
+<link rel="stylesheet" href="editor.css"></head>
+<body>
+<header>
+  <div><h1>About This Mac</h1><p>Edit what the “About This Mac” window shows. Changes apply live.</p></div>
+  <button id="open" class="primary">Open About This Mac</button>
+</header>
+<main>
+  <section>
+    <h2>Model</h2>
+    <label>Model name<input data-k="modelName" placeholder="iMac Pro"></label>
+    <label>Subtitle (year / size)<input data-k="modelYear" placeholder="2017"></label>
+    <div class="pick"><span>Model image</span><em id="imgname">iMac Pro (built in)</em>
+      <button id="imgpick">Choose…</button><button id="imgreset">Default</button></div>
+  </section>
+
+  <section>
+    <h2>Hardware</h2>
+    <div class="row2">
+      <label class="sm">Label<select data-k="cpuLabel"><option>Processor</option><option>Chip</option></select></label>
+      <label>Processor / Chip<input data-k="cpu" placeholder="3,5 GHz Intel Core Processor"></label>
+    </div>
+    <div class="row2">
+      <label class="sm tg">Show<input type="checkbox" data-k="showGraphics"></label>
+      <label>Graphics<input data-k="graphics" placeholder="AMD Radeon RX 6800 XT 16GB"></label>
+    </div>
+    <label>Memory<input data-k="memory" placeholder="32 GB 3200 MHz DDR4"></label>
+    <div class="row2">
+      <label class="sm tg">Show<input type="checkbox" data-k="showDisk"></label>
+      <label>Startup disk<input data-k="disk" placeholder="Macintosh HD"></label>
+    </div>
+    <label>Serial number<input data-k="serial" placeholder="C02V90X8HX87"></label>
+    <label>macOS<input data-k="macos" placeholder="Tahoe 26.7.2"></label>
+    <label>Copyright years<input data-k="copyright" placeholder="1983-2026"></label>
+  </section>
+
+  <section>
+    <h2>Appearance</h2>
+    <div class="seg" id="theme">
+      <button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="auto">Auto (Windows)</button>
+    </div>
+    <div class="seg" id="blur">
+      <button data-v="auto">Blur wallpaper</button><button data-v="custom">Custom image</button><button data-v="none">No blur</button>
+    </div>
+    <div class="pick" id="blurpick"><span>Blur image</span><em id="blurname">–</em><button id="blurbtn">Choose…</button></div>
+    <label>Window size<select data-k="scale" data-num="1">
+      <option value="0.85">85%</option><option value="1">100%</option><option value="1.25">125%</option>
+      <option value="1.5">150%</option><option value="1.75">175%</option><option value="2">200%</option></select></label>
+  </section>
+</main>
+<footer><button id="reset">Reset to iMac Pro defaults</button></footer>
+<script src="editor.js"></script>
+</body></html>
