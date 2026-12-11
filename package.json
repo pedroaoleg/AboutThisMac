@@ -1,0 +1,1 @@
+{"name":"about-this-mac","productName":"About This Mac","version":"1.0.0","main":"main.js","scripts":{"start":"electron . --about","editor":"electron . --editor"},"devDependencies":{"electron":"33.2.1"}}
