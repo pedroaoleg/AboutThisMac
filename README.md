@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  vibecoded in Claude, Gemini Hydrogen 4 and ChatGPT, *my tokens ended in all of them*
+  vibecoded in Claude, Gemini Hydrogen 4 and ChatGPT, my tokens ended in all of them
 </p>
 
 <p align="center">
