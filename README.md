@@ -1,24 +1,18 @@
-# About This Mac — Unified Edition
+<h1 align="center">About This Mac</h1>
 
-A unified Electron version combining the original iMac Pro and Mac Pro builds.
+<p align="center">
+  A About This Mac screen (Ventura+ Style) for Windows
+</p>
 
-## Features
-- Switch between the built-in iMac Pro (2017) and Mac Pro (2019) base templates.
-- Edit model identity, hardware details, serial number, macOS version, and image.
-- Save up to **15 custom templates** and load or delete them from the editor.
-- Custom templates preserve the full configuration, including appearance settings.
-- Changes to the active configuration apply live to the About This Mac window.
+<p align="center">
+  <img src="assets/preview.png" alt="About This Mac Preview">
+</p>
 
-## Development
-- Install Node.js (LTS).
-- Run `npm install`.
-- Run `npm start` for the About This Mac window.
-- Run `npm run editor` for the editor.
-- Run `npm run dist` to build the Windows installer (requires the build dependencies).
+<p align="center">
+  Customize it how you want!
+</p>
 
-## User data
-Settings and custom templates are stored in `%APPDATA%\AboutThisMac\`:
-- `aboutmac.json`
-- `templates.json`
-
-The unified build intentionally uses the original `AboutThisMac` data directory so existing iMac Pro settings are retained. The original Mac Pro standalone build used a separate `AboutThisMac-MacPro` directory.
+<p align="center">
+  If you don't like something or want anything changed, try DMing me on Instagram
+  <strong>@registry.editor</strong>
+</p>
