@@ -5,7 +5,9 @@
 </p>
 
 <p align="center">
-  <img src="assets/preview.png" alt="About This Mac Preview">
+  <img src="assets/Mac Pro.png" width="32%" alt="Mac Pro">
+  <img src="assets/iMac Pro.png" width="32%" alt="iMac Pro">
+  <img src="assets/Settings.png" width="32%" alt="Settings">
 </p>
 
 <p align="center">
