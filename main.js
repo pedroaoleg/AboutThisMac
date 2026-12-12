@@ -170,22 +170,50 @@ ipcMain.handle('load-template', (e, id) => {
   }
   writeConfig(next); pushAll(); return next;
 });
-ipcMain.handle('save-template', (e, name) => {
+ipcMain.handle('save-template', (e, payload) => {
+  // Accept the old string argument as well as { name, id } from the editor.
+  const name = typeof payload === 'string' ? payload : payload?.name;
+  const updateId = typeof payload === 'object' && payload ? payload.id : null;
   const cleanName = String(name || '').trim().slice(0, 40);
   if (!cleanName) throw new Error('Enter a template name.');
+
   const items = readCustomTemplates();
-  if (items.length >= 15) throw new Error('You have reached the 15 custom template limit.');
-  const id = 'custom-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
-  const config = { ...readConfig(), baseTemplateId: readConfig().baseTemplateId || readConfig().templateId, templateId: id };
-  items.push({ id, name: cleanName, config });
+  const existingIndex = updateId ? items.findIndex(t => t.id === updateId) : -1;
+  if (updateId && existingIndex < 0) throw new Error('The selected custom template no longer exists.');
+  if (existingIndex < 0 && items.length >= 15) {
+    throw new Error('You have reached the 15 custom template limit.');
+  }
+
+  const current = readConfig();
+  const id = existingIndex >= 0
+    ? updateId
+    : 'custom-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  const config = {
+    ...current,
+    baseTemplateId: current.baseTemplateId || (current.templateId === 'macpro' ? 'macpro' : 'imacpro'),
+    templateId: id
+  };
+  const entry = { id, name: cleanName, config };
+
+  if (existingIndex >= 0) items[existingIndex] = entry;
+  else items.push(entry);
+
   writeCustomTemplates(items);
   writeConfig(config);
   pushAll();
-  return publicTemplates();
+  return { templates: publicTemplates(), config };
 });
 ipcMain.handle('delete-template', (e, id) => {
   const items = readCustomTemplates().filter(t => t.id !== id);
   writeCustomTemplates(items);
+  const current = readConfig();
+  if (current.templateId === id) {
+    const fallback = { ...TEMPLATES.imacpro, ...Object.fromEntries(
+      Object.keys(APPEARANCE_DEFAULTS).map(k => [k, current[k] ?? APPEARANCE_DEFAULTS[k]])
+    ) };
+    writeConfig(fallback);
+    pushAll();
+  }
   return publicTemplates();
 });
 ipcMain.handle('reset', () => { writeConfig({ ...DEFAULTS }); pushAll(); return { ...DEFAULTS }; });

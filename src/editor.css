@@ -35,3 +35,8 @@ footer{padding:8px 24px 20px;display:flex;justify-content:flex-end}
 .template-actions button { flex:1; min-width:150px; }
 button.danger { color:#c33; }
 button:disabled { opacity:.42; cursor:not-allowed; }
+
+/* Template name dialog */
+dialog { width:min(360px, 90vw); padding:16px; color:var(--tx); background:var(--card); border:1px solid var(--ln); border-radius:12px; }
+dialog::backdrop { background:rgba(0,0,0,.4); }
+.dialog-actions { display:flex; flex-direction:row-reverse; gap:8px; margin-top:12px; }

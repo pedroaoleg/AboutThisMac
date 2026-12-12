@@ -19,8 +19,10 @@ function paint() {
   $('#templateSelect').value = selected ? selected.id : 'imacpro';
   const customCount = templates.filter(t => !t.builtin).length;
   $('#slotcount').textContent = `${customCount} / 15 custom`;
-  $('#saveTemplate').disabled = customCount >= 15;
-  $('#deleteTemplate').disabled = !selected || selected.builtin;
+  const isCustom = !!selected && !selected.builtin;
+  $('#saveTemplate').disabled = !isCustom && customCount >= 15;
+  $('#saveTemplate').textContent = isCustom ? 'Save changes to selected template' : 'Save current as custom…';
+  $('#deleteTemplate').disabled = !isCustom;
 }
 function paintTemplates() {
   const select = $('#templateSelect');
@@ -64,11 +66,46 @@ $('#templateSelect').addEventListener('change', async () => {
   cfg = await window.aboutMac.loadTemplate($('#templateSelect').value);
   paint();
 });
+// Electron does not support window.prompt(), so ask for the name in a <dialog>.
+function askName(label, initial) {
+  const dialog = $('#nameDialog');
+  const input = $('#nameInput');
+  $('#nameLabel').textContent = label;
+  input.value = initial;
+  dialog.returnValue = '';
+  dialog.showModal();
+  input.select();
+  return new Promise((resolve) => {
+    dialog.addEventListener('close', () => resolve(dialog.returnValue === 'ok' ? input.value : null), { once: true });
+  });
+}
 $('#saveTemplate').onclick = async () => {
-  const name = window.prompt('Name this custom template (up to 40 characters):');
+  const selected = templates.find(t => t.id === $('#templateSelect').value);
+  const updating = !!selected && !selected.builtin;
+  const promptText = updating
+    ? 'Name this saved template (up to 40 characters):'
+    : 'Name this custom template (up to 40 characters):';
+  const name = await askName(promptText, updating ? selected.name : '');
   if (name === null || !name.trim()) return;
-  try { templates = await window.aboutMac.saveTemplate(name); paintTemplates(); }
-  catch (e) { window.alert(e.message || 'Could not save this template.'); }
+
+  const button = $('#saveTemplate');
+  button.disabled = true;
+  try {
+    const result = await window.aboutMac.saveTemplate({
+      name: name.trim(),
+      id: updating ? selected.id : null
+    });
+    // Refresh both pieces of state. Previously only the list was refreshed,
+    // leaving cfg.templateId pointing at the old template, so the new entry
+    // was not selected in the dropdown after saving.
+    cfg = result.config || await window.aboutMac.config();
+    templates = result.templates || await window.aboutMac.templates();
+    paintTemplates();
+  } catch (e) {
+    window.alert(e.message || 'Could not save this template.');
+  } finally {
+    paint();
+  }
 };
 $('#deleteTemplate').onclick = async () => {
   const id = $('#templateSelect').value;

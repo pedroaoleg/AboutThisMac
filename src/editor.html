@@ -59,5 +59,14 @@
   </section>
 </main>
 <footer><button id="reset">Reset to iMac Pro defaults</button></footer>
+<dialog id="nameDialog">
+  <form method="dialog">
+    <label><span id="nameLabel"></span><input id="nameInput" maxlength="40" required></label>
+    <div class="dialog-actions">
+      <button value="ok" class="primary">Save</button>
+      <button value="cancel" formnovalidate>Cancel</button>
+    </div>
+  </form>
+</dialog>
 <script src="editor.js"></script>
 </body></html>
