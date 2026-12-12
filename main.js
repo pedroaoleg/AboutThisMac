@@ -3,40 +3,60 @@ const path = require('path');
 const fs = require('fs');
 const { execFileSync, spawn } = require('child_process');
 
-// ---- which program are we? (exe name decides; flags are for dev) ----
 const exeName = path.basename(process.execPath).toLowerCase();
 const MODE = process.argv.includes('--editor') || exeName.includes('editor') ? 'editor' : 'about';
-
 let APPDATA;
 try { APPDATA = app.getPath('appData'); }
 catch { APPDATA = process.env.APPDATA || require('os').homedir(); }
 const DIR = path.join(APPDATA, 'AboutThisMac');
 const CFG = path.join(DIR, 'aboutmac.json');
+const TEMPLATES_FILE = path.join(DIR, 'templates.json');
 fs.mkdirSync(DIR, { recursive: true });
 app.setPath('userData', path.join(DIR, 'aboutmac-' + MODE + '-data'));
 
-const DEFAULTS = {
-  modelName: 'iMac Pro', modelYear: '2017',
-  cpuLabel: 'Processor', cpu: '3,5 GHz Intel Core Processor',
-  showGraphics: true, graphics: 'AMD Radeon RX 6800 XT 16GB',
-  memory: '32 GB 3200 MHz DDR4',
-  showDisk: true, disk: 'Macintosh HD',
-  serial: 'C02V90X8HX87',
-  macos: 'Tahoe 26.7.2',
-  copyright: '1983-2026',
-  theme: 'auto',            // light | dark | auto (follow Windows)
-  blur: 'auto',             // auto (Windows wallpaper) | custom | none
-  blurImage: '',
-  imagePath: '',            // custom model image ('' = built-in iMac Pro)
-  scale: 1
+const APPEARANCE_DEFAULTS = {
+  theme: 'auto', blur: 'auto', blurImage: '', scale: 1
 };
-
+const TEMPLATES = {
+  imacpro: {
+    templateId: 'imacpro', modelName: 'iMac Pro', modelYear: '2017',
+    cpuLabel: 'Processor', cpu: '3,5 GHz Intel Core Processor',
+    showGraphics: true, graphics: 'AMD Radeon RX 6800 XT 16GB',
+    memory: '32 GB 3200 MHz DDR4', showDisk: true, disk: 'Macintosh HD',
+    serial: 'C02V90X8HX87', macos: 'Tahoe 26.7.2', copyright: '1983-2026',
+    imagePath: ''
+  },
+  macpro: {
+    templateId: 'macpro', modelName: 'Mac Pro', modelYear: '2019',
+    cpuLabel: 'Processor', cpu: '3,4 GHz Ryzen 7 5700X',
+    showGraphics: true, graphics: 'NVIDIA Geforce RTX 5060 8GB',
+    memory: '16GB 3200 MHz DDR4', showDisk: true, disk: 'Macintosh HD',
+    serial: 'C02X94K7L7X1', macos: 'Tahoe 26.7.2', copyright: '1983-2026',
+    imagePath: ''
+  }
+};
+const DEFAULTS = { ...TEMPLATES.imacpro, ...APPEARANCE_DEFAULTS };
 function readConfig() {
   try { return { ...DEFAULTS, ...JSON.parse(fs.readFileSync(CFG, 'utf8')) }; }
   catch { return { ...DEFAULTS }; }
 }
 function writeConfig(c) { fs.writeFileSync(CFG, JSON.stringify(c, null, 2)); }
-
+function readCustomTemplates() {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(TEMPLATES_FILE, 'utf8'));
+    return Array.isArray(parsed) ? parsed.slice(0, 15) : [];
+  } catch { return []; }
+}
+function writeCustomTemplates(items) {
+  fs.writeFileSync(TEMPLATES_FILE, JSON.stringify(items.slice(0, 15), null, 2));
+}
+function publicTemplates() {
+  return [
+    { id: 'imacpro', name: 'iMac Pro (2017)', builtin: true },
+    { id: 'macpro', name: 'Mac Pro (2019)', builtin: true },
+    ...readCustomTemplates().map(t => ({ id: t.id, name: t.name, builtin: false }))
+  ];
+}
 function mimeOf(b) {
   if (b[0] === 0xff && b[1] === 0xd8) return 'image/jpeg';
   if (b[0] === 0x89 && b[1] === 0x50) return 'image/png';
@@ -65,17 +85,17 @@ function windowsWallpaper() {
   } catch {}
   return null;
 }
-
 let win = null;
-const M = 24; // transparent margin for the drop shadow
+const M = 24;
 const CARD_W = 259;
-
 function isDark(c) { return c.theme === 'dark' || (c.theme === 'auto' && nativeTheme.shouldUseDarkColors); }
 function assets(c) {
   let wp = null;
   if (c.blur === 'auto') wp = dataUrl(windowsWallpaper());
   else if (c.blur === 'custom') wp = dataUrl(c.blurImage);
-  return { wallpaper: wp, image: dataUrl(c.imagePath) };
+  const imageTemplate = c.baseTemplateId || c.templateId;
+  const fallback = path.join(__dirname, 'src', 'assets', imageTemplate === 'macpro' ? 'macpro.png' : 'imacpro.png');
+  return { wallpaper: wp, image: dataUrl(c.imagePath) || dataUrl(fallback) };
 }
 function pushAll() {
   if (!win || win.isDestroyed()) return;
@@ -90,7 +110,6 @@ function pushDisplay() {
   const d = screen.getDisplayMatching(b);
   win.webContents.send('display', { x: d.bounds.x, y: d.bounds.y, w: d.bounds.width, h: d.bounds.height });
 }
-
 let lastCardH = 439;
 function applySize(c, h) {
   if (!win || MODE !== 'about') return;
@@ -100,7 +119,6 @@ function applySize(c, h) {
   const [cw, ch] = win.getContentSize();
   if (cw !== w || ch !== hh) win.setContentSize(w, hh);
 }
-
 function create() {
   const c = readConfig();
   if (MODE === 'about') {
@@ -119,7 +137,7 @@ function create() {
     win.on('blur', () => win.webContents.send('focus', false));
   } else {
     win = new BrowserWindow({
-      width: 560, height: 760, minWidth: 520, minHeight: 560, title: 'About This Mac – Editor',
+      width: 640, height: 900, minWidth: 540, minHeight: 650, title: 'About This Mac – Editor',
       autoHideMenuBar: true, backgroundColor: isDark(c) ? '#1e1e20' : '#f5f5f7',
       show: !process.env.ATM_SHOT, paintWhenInitiallyHidden: true,
       webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: false }
@@ -130,16 +148,45 @@ function create() {
   win.webContents.on('did-finish-load', () => { pushAll(); pushDisplay(); });
   win.on('closed', () => { win = null; });
 }
-
-// live update when the editor saves
 let t = null;
 fs.watchFile(CFG, { interval: 300 }, () => { clearTimeout(t); t = setTimeout(pushAll, 80); });
 nativeTheme.on('updated', pushAll);
 
 ipcMain.handle('config', () => readConfig());
+ipcMain.handle('templates', () => publicTemplates());
 ipcMain.handle('set', (e, patch) => {
   const c = { ...readConfig(), ...patch };
   writeConfig(c); pushAll(); return c;
+});
+ipcMain.handle('load-template', (e, id) => {
+  const current = readConfig();
+  let next;
+  if (TEMPLATES[id]) {
+    next = { ...TEMPLATES[id], baseTemplateId: id, ...Object.fromEntries(Object.keys(APPEARANCE_DEFAULTS).map(k => [k, current[k] ?? APPEARANCE_DEFAULTS[k]])) };
+  } else {
+    const saved = readCustomTemplates().find(t => t.id === id);
+    if (!saved) throw new Error('Template not found.');
+    next = { ...DEFAULTS, ...saved.config };
+  }
+  writeConfig(next); pushAll(); return next;
+});
+ipcMain.handle('save-template', (e, name) => {
+  const cleanName = String(name || '').trim().slice(0, 40);
+  if (!cleanName) throw new Error('Enter a template name.');
+  const items = readCustomTemplates();
+  if (items.length >= 15) throw new Error('You have reached the 15 custom template limit.');
+  const id = 'custom-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  const config = { ...readConfig(), baseTemplateId: readConfig().baseTemplateId || readConfig().templateId, templateId: id };
+  items.push({ id, name: cleanName, config });
+  writeCustomTemplates(items);
+  writeConfig(config);
+  pushAll();
+  return publicTemplates();
+});
+ipcMain.handle('delete-template', (e, id) => {
+  const items = readCustomTemplates().filter(t => t.id !== id);
+  writeCustomTemplates(items);
+  return publicTemplates();
 });
 ipcMain.handle('reset', () => { writeConfig({ ...DEFAULTS }); pushAll(); return { ...DEFAULTS }; });
 ipcMain.handle('pick', async (e, kind) => {
@@ -154,18 +201,14 @@ ipcMain.on('close', () => app.quit());
 ipcMain.on('moreinfo', () => shell.openExternal('ms-settings:about'));
 ipcMain.on('open-other', () => {
   const other = path.join(path.dirname(process.execPath), MODE === 'editor' ? 'AboutThisMac.exe' : 'AboutThisMacEditor.exe');
-  try { spawn(other, [], { detached: true, stdio: 'ignore' }).unref(); }
-  catch { /* dev mode: ignore */ }
+  try { spawn(other, [], { detached: true, stdio: 'ignore' }).unref(); } catch {}
 });
-
 if (MODE === 'about' && !app.requestSingleInstanceLock()) { app.quit(); }
 else {
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
   app.whenReady().then(create);
   app.on('window-all-closed', () => app.quit());
 }
-
-// dev-only: ATM_SHOT=/path.png screenshots the window and exits
 if (process.env.ATM_SHOT) {
   setTimeout(() => app.exit(1), 8000);
   app.on('browser-window-created', (e, w) => {

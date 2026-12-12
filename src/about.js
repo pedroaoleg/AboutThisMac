@@ -53,7 +53,7 @@ window.aboutMac.on('state', (s) => {
   render();
 });
 window.aboutMac.on('assets', (a) => {
-  $('model').src = a.image || 'assets/imacpro.png';
+  if (a.image) $('model').src = a.image;
   if (a.wallpaper) {
     const im = new Image();
     im.onload = () => { wp = a.wallpaper; wpDim = { w: im.naturalWidth, h: im.naturalHeight }; syncBlur(); };

@@ -7,6 +7,15 @@
   <button id="open" class="primary">Open About This Mac</button>
 </header>
 <main>
+  <section class="template-section">
+    <div class="section-head"><div><h2>Templates</h2><p class="hint">Switch between the built-in Macs or save your own configuration.</p></div><span id="slotcount" class="slot-count">0 / 15 custom</span></div>
+    <label>Active template<select id="templateSelect"></select></label>
+    <div class="template-actions">
+      <button id="saveTemplate" class="primary">Save current as custom…</button>
+      <button id="deleteTemplate" class="danger" disabled>Delete selected</button>
+    </div>
+    <p class="hint">Custom templates store the model name, hardware, serial, macOS version, image, and appearance settings. Up to 15 custom slots are available.</p>
+  </section>
   <section>
     <h2>Model</h2>
     <label>Model name<input data-k="modelName" placeholder="iMac Pro"></label>

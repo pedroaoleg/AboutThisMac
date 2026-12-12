@@ -1,1 +1,28 @@
-{"name":"about-this-mac","productName":"About This Mac","version":"1.0.0","main":"main.js","scripts":{"start":"electron . --about","editor":"electron . --editor"},"devDependencies":{"electron":"33.2.1"}}
+{
+  "name": "about-this-mac-unified",
+  "productName": "About This Mac",
+  "version": "2.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron . --about",
+    "editor": "electron . --editor",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.pedroaoleg.aboutthismac",
+    "productName": "About This Mac",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

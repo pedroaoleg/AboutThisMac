@@ -23,3 +23,15 @@ button.primary{background:var(--ac);border-color:var(--ac);color:#fff;white-spac
 .seg button+button{border-left:1px solid var(--ln)}
 .seg button.on{background:var(--ac);color:#fff}
 footer{padding:8px 24px 20px;display:flex;justify-content:flex-end}
+
+
+/* Template manager */
+.template-section { border: 1px solid var(--ln); border-radius: 12px; }
+.section-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+.section-head h2 { margin-bottom:4px; }
+.hint { color:var(--tx2); font-size:12px; line-height:1.45; margin:4px 0 10px; }
+.slot-count { white-space:nowrap; font-size:12px; color:var(--tx2); padding-top:4px; }
+.template-actions { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 4px; }
+.template-actions button { flex:1; min-width:150px; }
+button.danger { color:#c33; }
+button:disabled { opacity:.42; cursor:not-allowed; }
