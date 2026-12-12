@@ -16,6 +16,10 @@
 </p>
 
 <p align="center">
+  vibecoded in Claude, Gemini Hydrogen 4 and ChatGPT, my tokens ended in all of them 
+</p>
+
+<p align="center">
   If you don't like something or want anything changed, try DMing me on Instagram
   <strong>@registry.editor</strong>
 </p>
