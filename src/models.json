@@ -1,0 +1,658 @@
+[
+ {
+  "id": "imacpro",
+  "group": "iMac",
+  "name": "iMac Pro",
+  "year": "2017",
+  "label": "iMac Pro (2017)",
+  "image": "imacpro-2017.png"
+ },
+ {
+  "id": "imac-g4-15",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2002",
+  "label": "iMac G4 15″ (2002)",
+  "image": "imac-g4-15.png"
+ },
+ {
+  "id": "imac-g4-20",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2003",
+  "label": "iMac G4 20″ (2003)",
+  "image": "imac-g4-20.png"
+ },
+ {
+  "id": "imac-g5-17",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2004",
+  "label": "iMac G5 17″ (2004)",
+  "image": "imac-g5-17.png"
+ },
+ {
+  "id": "imac-g5-20",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2004",
+  "label": "iMac G5 20″ (2004)",
+  "image": "imac-g5-20.png"
+ },
+ {
+  "id": "imac-iSight-17",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2005",
+  "label": "iMac white iSight 17″ (2005)",
+  "image": "imac-iSight-17.png"
+ },
+ {
+  "id": "imac-iSight-20",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2005",
+  "label": "iMac white iSight 20″ (2005)",
+  "image": "imac-iSight-20.png"
+ },
+ {
+  "id": "imac-iSight-24",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2006",
+  "label": "iMac white iSight 24″ (2006)",
+  "image": "imac-iSight-24.png"
+ },
+ {
+  "id": "imac-aluminum-20",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2007",
+  "label": "iMac aluminum 20″ (2007)",
+  "image": "imac-aluminum-20.png"
+ },
+ {
+  "id": "imac-aluminum-24",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2007",
+  "label": "iMac aluminum 24″ (2007)",
+  "image": "imac-aluminum-24.png"
+ },
+ {
+  "id": "imac-unibody-21",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2009",
+  "label": "iMac 21.5″ with optical drive (2009)",
+  "image": "imac-unibody-21.png"
+ },
+ {
+  "id": "imac-unibody-21-no-optical",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2012",
+  "label": "iMac 21.5″ slim (2012)",
+  "image": "imac-unibody-21-no-optical.png"
+ },
+ {
+  "id": "imac-unibody-27",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2009",
+  "label": "iMac 27″ with optical drive (2009)",
+  "image": "imac-unibody-27.png"
+ },
+ {
+  "id": "imac-unibody-27-no-optical",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2012",
+  "label": "iMac 27″ slim (2012)",
+  "image": "imac-unibody-27-no-optical.png"
+ },
+ {
+  "id": "imac-2021-blue",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2021",
+  "label": "iMac 24″ Blue (2021)",
+  "image": "imac-2021-blue.png"
+ },
+ {
+  "id": "imac-2021-green",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2021",
+  "label": "iMac 24″ Green (2021)",
+  "image": "imac-2021-green.png"
+ },
+ {
+  "id": "imac-2021-orange",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2021",
+  "label": "iMac 24″ Orange (2021)",
+  "image": "imac-2021-orange.png"
+ },
+ {
+  "id": "imac-2021-purple",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2021",
+  "label": "iMac 24″ Purple (2021)",
+  "image": "imac-2021-purple.png"
+ },
+ {
+  "id": "imac-2021-red",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2021",
+  "label": "iMac 24″ Pink (2021)",
+  "image": "imac-2021-red.png"
+ },
+ {
+  "id": "imac-2021-silver",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2021",
+  "label": "iMac 24″ Silver (2021)",
+  "image": "imac-2021-silver.png"
+ },
+ {
+  "id": "imac-2021-yellow",
+  "group": "iMac",
+  "name": "iMac",
+  "year": "2021",
+  "label": "iMac 24″ Yellow (2021)",
+  "image": "imac-2021-yellow.png"
+ },
+ {
+  "id": "emac",
+  "group": "eMac",
+  "name": "eMac",
+  "year": "2002",
+  "label": "eMac (2002)",
+  "image": "emac.png"
+ },
+ {
+  "id": "macbook-white",
+  "group": "MacBook",
+  "name": "MacBook",
+  "year": "2006",
+  "label": "MacBook white (2006)",
+  "image": "macbook-white.png"
+ },
+ {
+  "id": "macbook-black",
+  "group": "MacBook",
+  "name": "MacBook",
+  "year": "2006",
+  "label": "MacBook black (2006)",
+  "image": "macbook-black.png"
+ },
+ {
+  "id": "macbook-unibody",
+  "group": "MacBook",
+  "name": "MacBook",
+  "year": "2008",
+  "label": "MacBook aluminum (2008)",
+  "image": "macbook-unibody.png"
+ },
+ {
+  "id": "macbook-unibody-plastic",
+  "group": "MacBook",
+  "name": "MacBook",
+  "year": "2009",
+  "label": "MacBook white unibody (2009)",
+  "image": "macbook-unibody-plastic.png"
+ },
+ {
+  "id": "macbook-retina-silver",
+  "group": "MacBook",
+  "name": "MacBook",
+  "year": "2015",
+  "label": "MacBook 12″ Silver (2015)",
+  "image": "macbook-retina-silver.png"
+ },
+ {
+  "id": "macbook-retina-gold",
+  "group": "MacBook",
+  "name": "MacBook",
+  "year": "2015",
+  "label": "MacBook 12″ Gold (2015)",
+  "image": "macbook-retina-gold.png"
+ },
+ {
+  "id": "macbook-retina-space-gray",
+  "group": "MacBook",
+  "name": "MacBook",
+  "year": "2015",
+  "label": "MacBook 12″ Space Gray (2015)",
+  "image": "macbook-retina-space-gray.png"
+ },
+ {
+  "id": "macbook-retina-rose-gold",
+  "group": "MacBook",
+  "name": "MacBook",
+  "year": "2016",
+  "label": "MacBook 12″ Rose Gold (2016)",
+  "image": "macbook-retina-rose-gold.png"
+ },
+ {
+  "id": "macbook-retina-gold-2018",
+  "group": "MacBook",
+  "name": "MacBook",
+  "year": "2018",
+  "label": "MacBook 12″ Gold (2018)",
+  "image": "macbook-retina-gold-2018.png"
+ },
+ {
+  "id": "macbookair",
+  "group": "MacBook Air",
+  "name": "MacBook Air",
+  "year": "2008",
+  "label": "MacBook Air original (2008)",
+  "image": "macbookair.png"
+ },
+ {
+  "id": "macbookair-11-unibody",
+  "group": "MacBook Air",
+  "name": "MacBook Air",
+  "year": "2010",
+  "label": "MacBook Air 11″ (2010)",
+  "image": "macbookair-11-unibody.png"
+ },
+ {
+  "id": "macbookair-13-unibody",
+  "group": "MacBook Air",
+  "name": "MacBook Air",
+  "year": "2010",
+  "label": "MacBook Air 13″ (2010)",
+  "image": "macbookair-13-unibody.png"
+ },
+ {
+  "id": "macbookair-2018-silver",
+  "group": "MacBook Air",
+  "name": "MacBook Air",
+  "year": "2018",
+  "label": "MacBook Air Retina Silver (2018)",
+  "image": "macbookair-2018-silver.png"
+ },
+ {
+  "id": "macbookair-2018-space-gray",
+  "group": "MacBook Air",
+  "name": "MacBook Air",
+  "year": "2018",
+  "label": "MacBook Air Retina Space Gray (2018)",
+  "image": "macbookair-2018-space-gray.png"
+ },
+ {
+  "id": "macbookair-2018-gold",
+  "group": "MacBook Air",
+  "name": "MacBook Air",
+  "year": "2018",
+  "label": "MacBook Air Retina Gold (2018)",
+  "image": "macbookair-2018-gold.png"
+ },
+ {
+  "id": "macbookair-13-2022-midnight",
+  "group": "MacBook Air",
+  "name": "MacBook Air",
+  "year": "2022",
+  "label": "MacBook Air M2 Midnight (2022)",
+  "image": "macbookair-13-2022-midnight.png"
+ },
+ {
+  "id": "macbookair-13-2022-stardust",
+  "group": "MacBook Air",
+  "name": "MacBook Air",
+  "year": "2022",
+  "label": "MacBook Air M2 Starlight (2022)",
+  "image": "macbookair-13-2022-stardust.png"
+ },
+ {
+  "id": "macbookair-13-2022-silver",
+  "group": "MacBook Air",
+  "name": "MacBook Air",
+  "year": "2022",
+  "label": "MacBook Air M2 Silver (2022)",
+  "image": "macbookair-13-2022-silver.png"
+ },
+ {
+  "id": "macbookair-13-2022-space-gray",
+  "group": "MacBook Air",
+  "name": "MacBook Air",
+  "year": "2022",
+  "label": "MacBook Air M2 Space Gray (2022)",
+  "image": "macbookair-13-2022-space-gray.png"
+ },
+ {
+  "id": "macbookpro-15",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2006",
+  "label": "MacBook Pro 15″ (2006)",
+  "image": "macbookpro-15.png"
+ },
+ {
+  "id": "macbookpro-17",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2006",
+  "label": "MacBook Pro 17″ (2006)",
+  "image": "macbookpro-17.png"
+ },
+ {
+  "id": "macbookpro-15-unibody",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2008",
+  "label": "MacBook Pro 15″ unibody (2008)",
+  "image": "macbookpro-15-unibody.png"
+ },
+ {
+  "id": "macbookpro-13-unibody",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2009",
+  "label": "MacBook Pro 13″ unibody (2009)",
+  "image": "macbookpro-13-unibody.png"
+ },
+ {
+  "id": "macbookpro-17-unibody",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2009",
+  "label": "MacBook Pro 17″ unibody (2009)",
+  "image": "macbookpro-17-unibody.png"
+ },
+ {
+  "id": "macbookpro-13-retina-display",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2012",
+  "label": "MacBook Pro 13″ Retina (2012)",
+  "image": "macbookpro-13-retina-display.png"
+ },
+ {
+  "id": "macbookpro-15-retina-display",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2012",
+  "label": "MacBook Pro 15″ Retina (2012)",
+  "image": "macbookpro-15-retina-display.png"
+ },
+ {
+  "id": "macbookpro-13-retina-usbc-silver",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2016",
+  "label": "MacBook Pro 13″ two ports Silver (2016)",
+  "image": "macbookpro-13-retina-usbc-silver.png"
+ },
+ {
+  "id": "macbookpro-13-retina-touchid-silver",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2016",
+  "label": "MacBook Pro 13″ Touch Bar Silver (2016)",
+  "image": "macbookpro-13-retina-touchid-silver.png"
+ },
+ {
+  "id": "macbookpro-15-retina-touchid-silver",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2016",
+  "label": "MacBook Pro 15″ Touch Bar Silver (2016)",
+  "image": "macbookpro-15-retina-touchid-silver.png"
+ },
+ {
+  "id": "macbookpro-16-silver",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2019",
+  "label": "MacBook Pro 16″ Silver (2019)",
+  "image": "macbookpro-16-silver.png"
+ },
+ {
+  "id": "macbookpro-14-2021-silver",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2021",
+  "label": "MacBook Pro 14″ Silver (2021)",
+  "image": "macbookpro-14-2021-silver.png"
+ },
+ {
+  "id": "macbookpro-16-2021-silver",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2021",
+  "label": "MacBook Pro 16″ Silver (2021)",
+  "image": "macbookpro-16-2021-silver.png"
+ },
+ {
+  "id": "macbookpro-13-retina-usbc-space-gray",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2016",
+  "label": "MacBook Pro 13″ two ports Space Gray (2016)",
+  "image": "macbookpro-13-retina-usbc-space-gray.png"
+ },
+ {
+  "id": "macbookpro-13-retina-touchid-space-gray",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2016",
+  "label": "MacBook Pro 13″ Touch Bar Space Gray (2016)",
+  "image": "macbookpro-13-retina-touchid-space-gray.png"
+ },
+ {
+  "id": "macbookpro-15-retina-touchid-space-gray",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2016",
+  "label": "MacBook Pro 15″ Touch Bar Space Gray (2016)",
+  "image": "macbookpro-15-retina-touchid-space-gray.png"
+ },
+ {
+  "id": "macbookpro-16-space-gray",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2019",
+  "label": "MacBook Pro 16″ Space Gray (2019)",
+  "image": "macbookpro-16-space-gray.png"
+ },
+ {
+  "id": "macbookpro-14-2021-space-gray",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2021",
+  "label": "MacBook Pro 14″ Space Gray (2021)",
+  "image": "macbookpro-14-2021-space-gray.png"
+ },
+ {
+  "id": "macbookpro-16-2021-space-gray",
+  "group": "MacBook Pro",
+  "name": "MacBook Pro",
+  "year": "2021",
+  "label": "MacBook Pro 16″ Space Gray (2021)",
+  "image": "macbookpro-16-2021-space-gray.png"
+ },
+ {
+  "id": "ibook-g4-12",
+  "group": "iBook and PowerBook",
+  "name": "iBook G4",
+  "year": "2003",
+  "label": "iBook G4 12″ (2003)",
+  "image": "ibook-g4-12.png"
+ },
+ {
+  "id": "ibook-g4-14",
+  "group": "iBook and PowerBook",
+  "name": "iBook G4",
+  "year": "2003",
+  "label": "iBook G4 14″ (2003)",
+  "image": "ibook-g4-14.png"
+ },
+ {
+  "id": "powerbook-g4-titanium",
+  "group": "iBook and PowerBook",
+  "name": "PowerBook G4",
+  "year": "2001",
+  "label": "PowerBook G4 Titanium (2001)",
+  "image": "powerbook-g4-titanium.png"
+ },
+ {
+  "id": "powerbook-g4-12",
+  "group": "iBook and PowerBook",
+  "name": "PowerBook G4",
+  "year": "2003",
+  "label": "PowerBook G4 12″ (2003)",
+  "image": "powerbook-g4-12.png"
+ },
+ {
+  "id": "powerbook-g4-15",
+  "group": "iBook and PowerBook",
+  "name": "PowerBook G4",
+  "year": "2003",
+  "label": "PowerBook G4 15″ (2003)",
+  "image": "powerbook-g4-15.png"
+ },
+ {
+  "id": "powerbook-g4-17",
+  "group": "iBook and PowerBook",
+  "name": "PowerBook G4",
+  "year": "2003",
+  "label": "PowerBook G4 17″ (2003)",
+  "image": "powerbook-g4-17.png"
+ },
+ {
+  "id": "macmini",
+  "group": "Mac mini and Mac Studio",
+  "name": "Mac mini",
+  "year": "2005",
+  "label": "Mac mini (2005)",
+  "image": "macmini.png"
+ },
+ {
+  "id": "macmini-server",
+  "group": "Mac mini and Mac Studio",
+  "name": "Mac mini",
+  "year": "2009",
+  "label": "Mac mini Server (2009)",
+  "image": "macmini-server.png"
+ },
+ {
+  "id": "macmini-unibody",
+  "group": "Mac mini and Mac Studio",
+  "name": "Mac mini",
+  "year": "2010",
+  "label": "Mac mini unibody (2010)",
+  "image": "macmini-unibody.png"
+ },
+ {
+  "id": "macmini-unibody-no-optical",
+  "group": "Mac mini and Mac Studio",
+  "name": "Mac mini",
+  "year": "2011",
+  "label": "Mac mini no optical drive (2011)",
+  "image": "macmini-unibody-no-optical.png"
+ },
+ {
+  "id": "macmini-2018",
+  "group": "Mac mini and Mac Studio",
+  "name": "Mac mini",
+  "year": "2018",
+  "label": "Mac mini (2018)",
+  "image": "macmini-2018.png"
+ },
+ {
+  "id": "macmini-2020",
+  "group": "Mac mini and Mac Studio",
+  "name": "Mac mini",
+  "year": "2020",
+  "label": "Mac mini (2020)",
+  "image": "macmini-2020.png"
+ },
+ {
+  "id": "macstudio",
+  "group": "Mac mini and Mac Studio",
+  "name": "Mac Studio",
+  "year": "2022",
+  "label": "Mac Studio (2022)",
+  "image": "macstudio.png"
+ },
+ {
+  "id": "macpro",
+  "group": "Mac Pro and Power Mac",
+  "name": "Mac Pro",
+  "year": "2019",
+  "label": "Mac Pro (2019)",
+  "image": "macpro-2019.png"
+ },
+ {
+  "id": "macpro-2019-rackmount",
+  "group": "Mac Pro and Power Mac",
+  "name": "Mac Pro",
+  "year": "2019",
+  "label": "Mac Pro rack (2019)",
+  "image": "macpro-2019-rackmount.png"
+ },
+ {
+  "id": "macpro-2006",
+  "group": "Mac Pro and Power Mac",
+  "name": "Mac Pro",
+  "year": "2006",
+  "label": "Mac Pro tower (2006)",
+  "image": "macpro.png"
+ },
+ {
+  "id": "macpro-cylinder",
+  "group": "Mac Pro and Power Mac",
+  "name": "Mac Pro",
+  "year": "2013",
+  "label": "Mac Pro cylinder (2013)",
+  "image": "macpro-cylinder.png"
+ },
+ {
+  "id": "powermac-g4-graphite",
+  "group": "Mac Pro and Power Mac",
+  "name": "Power Mac G4",
+  "year": "1999",
+  "label": "Power Mac G4 Graphite (1999)",
+  "image": "powermac-g4-graphite.png"
+ },
+ {
+  "id": "powermac-g4-quicksilver",
+  "group": "Mac Pro and Power Mac",
+  "name": "Power Mac G4",
+  "year": "2001",
+  "label": "Power Mac G4 Quicksilver (2001)",
+  "image": "powermac-g4-quicksilver.png"
+ },
+ {
+  "id": "powermac-g4-mirrored-drive-doors",
+  "group": "Mac Pro and Power Mac",
+  "name": "Power Mac G4",
+  "year": "2002",
+  "label": "Power Mac G4 Mirrored Drive Doors (2002)",
+  "image": "powermac-g4-mirrored-drive-doors.png"
+ },
+ {
+  "id": "xserve-g4",
+  "group": "Xserve",
+  "name": "Xserve",
+  "year": "2002",
+  "label": "Xserve G4 (2002)",
+  "image": "xserve-g4.png"
+ },
+ {
+  "id": "xserve",
+  "group": "Xserve",
+  "name": "Xserve",
+  "year": "2006",
+  "label": "Xserve Intel (2006)",
+  "image": "xserve.png"
+ }
+]

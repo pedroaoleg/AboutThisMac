@@ -17,25 +17,18 @@ app.setPath('userData', path.join(DIR, 'aboutmac-' + MODE + '-data'));
 const APPEARANCE_DEFAULTS = {
   theme: 'auto', blur: 'auto', blurImage: '', scale: 1
 };
-const TEMPLATES = {
-  imacpro: {
-    templateId: 'imacpro', modelName: 'iMac Pro', modelYear: '2017',
-    cpuLabel: 'Processor', cpu: '3,5 GHz Intel Core Processor',
-    showGraphics: true, graphics: 'AMD Radeon RX 6800 XT 16GB',
-    memory: '32 GB 3200 MHz DDR4', showDisk: true, disk: 'Macintosh HD',
-    serial: 'C02V90X8HX87', macos: 'Tahoe 26.7.2', copyright: '1983-2026',
-    imagePath: ''
-  },
-  macpro: {
-    templateId: 'macpro', modelName: 'Mac Pro', modelYear: '2019',
-    cpuLabel: 'Processor', cpu: '3,4 GHz Ryzen 7 5700X',
-    showGraphics: true, graphics: 'NVIDIA Geforce RTX 5060 8GB',
-    memory: '16GB 3200 MHz DDR4', showDisk: true, disk: 'Macintosh HD',
-    serial: 'C02X94K7L7X1', macos: 'Tahoe 26.7.2', copyright: '1983-2026',
-    imagePath: ''
-  }
+// Built-in Macs live in src/models.json. They all start with the same specs.
+const MODELS = require('./src/models.json');
+const BASE_SPECS = {
+  cpuLabel: 'Processor', cpu: '3,4 GHz Ryzen 7 5700X',
+  showGraphics: true, graphics: 'NVIDIA Geforce RTX 5060 8GB',
+  memory: '16GB 3200 MHz DDR4', showDisk: true, disk: 'Macintosh HD',
+  serial: 'C02X94K7L7X1', macos: 'Tahoe 26.7.2', copyright: '1983-2026',
+  imagePath: ''
 };
-const DEFAULTS = { ...TEMPLATES.imacpro, ...APPEARANCE_DEFAULTS };
+const TEMPLATES = Object.fromEntries(MODELS.map(m => [m.id,
+  { templateId: m.id, modelName: m.name, modelYear: m.year, ...BASE_SPECS }]));
+const DEFAULTS = { ...TEMPLATES.imacpro, baseTemplateId: 'imacpro', ...APPEARANCE_DEFAULTS };
 function readConfig() {
   try { return { ...DEFAULTS, ...JSON.parse(fs.readFileSync(CFG, 'utf8')) }; }
   catch { return { ...DEFAULTS }; }
@@ -52,8 +45,7 @@ function writeCustomTemplates(items) {
 }
 function publicTemplates() {
   return [
-    { id: 'imacpro', name: 'iMac Pro (2017)', builtin: true },
-    { id: 'macpro', name: 'Mac Pro (2019)', builtin: true },
+    ...MODELS.map(m => ({ id: m.id, name: m.label, group: m.group, builtin: true })),
     ...readCustomTemplates().map(t => ({ id: t.id, name: t.name, builtin: false }))
   ];
 }
@@ -94,7 +86,8 @@ function assets(c) {
   if (c.blur === 'auto') wp = dataUrl(windowsWallpaper());
   else if (c.blur === 'custom') wp = dataUrl(c.blurImage);
   const imageTemplate = c.baseTemplateId || c.templateId;
-  const fallback = path.join(__dirname, 'src', 'assets', imageTemplate === 'macpro' ? 'macpro.png' : 'imacpro.png');
+  const model = MODELS.find(m => m.id === imageTemplate) || MODELS[0];
+  const fallback = path.join(__dirname, 'src', 'assets', 'models', model.image);
   return { wallpaper: wp, image: dataUrl(c.imagePath) || dataUrl(fallback) };
 }
 function pushAll() {
@@ -190,7 +183,7 @@ ipcMain.handle('save-template', (e, payload) => {
     : 'custom-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
   const config = {
     ...current,
-    baseTemplateId: current.baseTemplateId || (current.templateId === 'macpro' ? 'macpro' : 'imacpro'),
+    baseTemplateId: current.baseTemplateId || (TEMPLATES[current.templateId] ? current.templateId : 'imacpro'),
     templateId: id
   };
   const entry = { id, name: cleanName, config };

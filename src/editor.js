@@ -2,7 +2,6 @@ const $ = (s) => document.querySelector(s);
 let cfg = {};
 let templates = [];
 const base = (p) => (p ? p.split(/[\\/]/).pop() : '');
-const BUILTIN_LABELS = { imacpro: 'iMac Pro (2017)', macpro: 'Mac Pro (2019)' };
 
 function paint() {
   document.querySelectorAll('[data-k]').forEach((el) => {
@@ -12,7 +11,7 @@ function paint() {
   });
   document.querySelectorAll('#theme button').forEach((b) => b.classList.toggle('on', b.dataset.v === cfg.theme));
   document.querySelectorAll('#blur button').forEach((b) => b.classList.toggle('on', b.dataset.v === cfg.blur));
-  $('#imgname').textContent = cfg.imagePath ? base(cfg.imagePath) : `${cfg.templateId === 'macpro' ? 'Mac Pro' : 'iMac Pro'} (built in)`;
+  $('#imgname').textContent = cfg.imagePath ? base(cfg.imagePath) : `${templates.find(t => t.id === (cfg.baseTemplateId || cfg.templateId))?.name || 'iMac Pro'} (built in)`;
   $('#blurname').textContent = cfg.blurImage ? base(cfg.blurImage) : '–';
   $('#blurpick').style.display = cfg.blur === 'custom' ? 'flex' : 'none';
   const selected = templates.find(t => t.id === cfg.templateId);
@@ -28,13 +27,16 @@ function paintTemplates() {
   const select = $('#templateSelect');
   const selected = cfg.templateId;
   select.innerHTML = '';
-  const builtins = document.createElement('optgroup');
-  builtins.label = 'Base templates';
+  const groups = {};
   templates.filter(t => t.builtin).forEach(t => {
+    if (!groups[t.group]) {
+      groups[t.group] = document.createElement('optgroup');
+      groups[t.group].label = t.group;
+      select.append(groups[t.group]);
+    }
     const option = document.createElement('option');
-    option.value = t.id; option.textContent = t.name; builtins.append(option);
+    option.value = t.id; option.textContent = t.name; groups[t.group].append(option);
   });
-  select.append(builtins);
   const custom = document.createElement('optgroup');
   custom.label = 'Your custom templates';
   templates.filter(t => !t.builtin).forEach(t => {
